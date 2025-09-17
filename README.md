@@ -38,16 +38,6 @@ It shows how to automatically process nested JSON files as soon as they land in 
 
 ---
 
-## Features
-
-* **Serverless and event-driven**: no manual job triggering.
-* **Automatic flattening** of nested JSON into a tabular structure.
-* **End-to-end automation**: raw → processed in one pipeline.
-* **Cost-efficient**: uses serverless components (Lambda, Glue).
-* **Scalable**: handles small to moderately large JSON files.
-
----
-
 ## Project Structure
 
 ```bash
@@ -60,38 +50,6 @@ It shows how to automatically process nested JSON files as soon as they land in 
 
 ---
 
-## Deployment Steps
-
-### 1. Create S3 Buckets
-
-* Source bucket: `source-demo-json-nikhil`
-* Destination bucket: `destination-demo-json-nikhil`
-
-### 2. Deploy Lambda
-
-* Create a Lambda function using `lambda_function.py`.
-* Configure S3 trigger (on `ObjectCreated:Put`).
-* Grant permissions for S3, Glue, and CloudWatch.
-
-### 3. Create Glue Job
-
-* Upload `glue-job-script.py` to S3 or inline script.
-* Configure a Glue job with IAM role and required resources.
-* Ensure the script reads from source bucket and writes to destination bucket.
-
-### 4. IAM Permissions
-
-* Lambda IAM Role needs:
-
-  * `s3:GetObject`
-  * `glue:StartJobRun`
-
-### 5. Test
-
-* Upload a sample JSON file to the source bucket.
-* Lambda triggers → Glue job runs → Flattened CSV appears in destination bucket.
-
----
 
 ## Example Input / Output
 
