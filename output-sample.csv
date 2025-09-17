@@ -1,0 +1,4 @@
+address_gender,address_state,address_streetAddress,age,firstname,lastname,phoneNumber_number,phoneNumber_type
+male,CA,1234 Main,25,Nikhil,Namala,310-555-1234,home
+male,CA,1234 Main,25,Nikhil,Namala,310-555-5678,fax
+male,CA,1234 Main,25,Nikhil,Namala,410-555-1234,rent
